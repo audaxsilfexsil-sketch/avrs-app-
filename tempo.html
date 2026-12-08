@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tempo · em teste</title>
+<style>
+  /* ============ TOKENS (os mesmos do Campo / app principal) ============ */
+  :root{
+    --bg:#0a0908; --bg-2:#100e0a; --bg-3:#181410; --raise:#1e1912;
+    --gold:#d4b87a; --gold-bright:#ebd49e; --cream:#f5f0e8;
+    --muted:#a99d8c; --faint:#6e6555;
+    --line:rgba(212,184,122,.14); --line-strong:rgba(212,184,122,.30);
+    --good:#8fbf9a; --warn:#e0b56a;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:radial-gradient(1200px 700px at 50% -10%,#1a150e 0%,var(--bg) 60%),var(--bg);color:var(--cream);font-family:var(--sans);font-size:15px;line-height:1.5}
+  .device{width:100%;max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+  header{padding:18px 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .ttl{font-family:var(--serif);font-size:22px;color:var(--cream)}
+  .ttl small{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .chip{font-size:11px;font-weight:600;letter-spacing:.06em;border-radius:999px;padding:5px 10px;border:1px solid var(--line-strong);color:var(--gold);white-space:nowrap}
+  .chip.rig{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+  main{flex:1;padding:6px 18px 110px;overflow-y:auto}
+  .card{background:var(--bg-3);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+  .card h2{font-family:var(--serif);font-weight:400;font-size:19px;margin:0 0 4px}
+  .card .sub{font-size:13px;color:var(--muted);margin:0 0 12px}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+  textarea,input[type=text],input[type=date]{width:100%;background:var(--bg-2);border:1px solid var(--line-strong);border-radius:12px;color:var(--cream);font:inherit;padding:10px 12px}
+  textarea{min-height:64px;resize:vertical}
+  textarea:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .hint{font-size:12px;color:var(--faint);margin-top:4px}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{min-height:44px;border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line-strong);background:transparent;color:var(--cream)}
+  .btn.pri{background:var(--gold);border-color:var(--gold);color:#1a1408}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--bg-2);border:1px solid var(--line-strong);border-radius:14px;padding:14px;margin:10px 0;color:var(--cream);font:inherit;cursor:pointer}
+  .opt.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+  .opt b{display:block;font-size:15px;margin-bottom:2px}
+  .opt span{font-size:13px;color:var(--muted)}
+  .seg{display:flex;gap:8px;margin-top:4px}
+  .seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg-2);color:var(--cream);font:inherit;cursor:pointer}
+  .seg button.sel{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:600}
+  .lock{font-size:13px;color:var(--gold);display:flex;gap:6px;align-items:center}
+  .read p{margin:4px 0 10px;white-space:pre-line}
+  .read .k{font-size:12px;color:var(--muted);margin-top:10px}
+  .note{font-size:13px;color:var(--muted);background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+  .ok{color:var(--good);font-size:13px;min-height:18px;margin-top:8px}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(10,9,8,.96);border-top:1px solid var(--line);display:flex;justify-content:center}
+  nav.tabs .in{width:100%;max-width:560px;display:flex}
+  nav.tabs button{flex:1;min-height:60px;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+  nav.tabs button.on{color:var(--gold)}
+  nav.tabs button:disabled{color:var(--faint);cursor:default}
+  nav.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .hide{display:none!important}
+  ol.ck{padding-left:20px;margin:6px 0;font-size:13.5px;color:var(--cream)}
+  ol.ck li{margin:4px 0}
+  ol.ck li.no{color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="device">
+  <header>
+    <div class="ttl">Tempo<small>Mapa · Registro · Tempo · Progressão</small></div>
+    <span class="chip" id="chipModo">EM TESTE</span>
+  </header>
+  <main id="main" aria-live="polite"></main>
+  <nav class="tabs" aria-label="Abas do Tempo"><div class="in">
+    <button class="on" data-tab="mapa" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6M4 12h10M4 18h6"/><circle cx="17" cy="6" r="2"/><circle cx="18" cy="18" r="2"/></svg>Mapa</button>
+    <button disabled aria-label="Registro, no próximo incremento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registro</button>
+    <button disabled aria-label="Tempo, num próximo incremento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></svg>Tempo</button>
+    <button disabled aria-label="Progressão, num próximo incremento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 16l4-5 3 3 5-7"/></svg>Progressão</button>
+  </div></nav>
+</div>
+
+<script type="module">
+/* ===== FIREBASE REAL — mesmo procedimento do Campo e dos Espelhos =====
+   Mesma conta e mesmo login (sessão já pronta na mesma origem); isPro nunca é escrito aqui.
+   Dados próprios: localStorage 'avrs4_tempo' e o campo 'tempo' do documento do usuário,
+   sem tocar nos campos do Diário principal. */
+import{initializeApp}from'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import{getFirestore,doc,setDoc,getDoc}from'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+import{getAuth,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+const firebaseConfig={apiKey:"AIzaSyBy13fDtxYQlkMozofoIoYS27VykHMMuDw",authDomain:"avrs-app.firebaseapp.com",projectId:"avrs-app",storageBucket:"avrs-app.firebasestorage.app",messagingSenderId:"1036042586771",appId:"1:1036042586771:web:b4a9bac3dcc7c0ce461b66"};
+const _app=initializeApp(firebaseConfig),_db=getFirestore(_app),_auth=getAuth(_app);
+window._avrsTempo={pronto:false,uid:null};
+async function carregarNuvem(uid){
+  try{
+    const d=await getDoc(doc(_db,'users',uid));
+    if(d.exists()&&d.data().tempo){
+      const n=d.data().tempo, l=JSON.parse(localStorage.getItem('avrs4_tempo')||'null');
+      if(!l||(n.atualizado||0)>(l.atualizado||0))localStorage.setItem('avrs4_tempo',JSON.stringify(n));
+    }
+  }catch(e){console.error('[Tempo] leitura da nuvem:',e);}
+}
+window._avrsTempoSalvarNuvem=async function(dados){
+  if(!window._avrsTempo.uid)return false;
+  try{await setDoc(doc(_db,'users',window._avrsTempo.uid),{tempo:dados},{merge:true});return true;}
+  catch(e){console.error('[Tempo] gravação na nuvem:',e);return false;}
+};
+onAuthStateChanged(_auth,async u=>{
+  window._avrsTempo.uid=u?u.email.replace(/[^a-zA-Z0-9]/g,'_'):null;
+  if(u)await carregarNuvem(window._avrsTempo.uid);
+  window._avrsTempo.pronto=true;
+  if(typeof window._avrsTempoOnReady==='function')window._avrsTempoOnReady();
+});
+</script>
+
+<script>
+/* ================= TEMPO · incremento 1 (Mapa) =================
+   Dois modos, escolhidos no início de cada ciclo:
+   · livre: uso do dia a dia; resultados visíveis (incrementos futuros); a definição pode ganhar versão nova.
+   · rigoroso: estudo de caso único; definição travada antes do primeiro registro; mudança só como desvio
+     documentado; resultados ocultos até o fim do ciclo (incrementos futuros).
+   Nada é apagado: cada versão da definição fica guardada (registro lógico + versões). */
+var D=null;
+function agora(){return Date.now();}
+function hojeISO(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dataBR(ts){return new Date(ts).toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function ler(){try{D=JSON.parse(localStorage.getItem('avrs4_tempo')||'null');}catch(e){D=null;}
+  if(!D)D={versao_dados:1,ciclos:[],atualizado:0};}
+function gravar(){D.atualizado=agora();try{localStorage.setItem('avrs4_tempo',JSON.stringify(D));}catch(e){}
+  if(window._avrsTempoSalvarNuvem)window._avrsTempoSalvarNuvem(D);}
+function ciclo(){return D.ciclos.length?D.ciclos[D.ciclos.length-1]:null;}
+function defVigente(c){return c&&c.definicoes.length?c.definicoes[c.definicoes.length-1]:null;}
+
+/* Diário principal: mesmo caminho dos Espelhos (avrs4_e), tipo próprio */
+function paraDiario(situacao,texto){
+  try{var arr=JSON.parse(localStorage.getItem('avrs4_e')||'[]'),id=agora();
+    arr.unshift({id:id,tipo:'tempo',origem:'tempo',state:'Não definido',situation:situacao,decision:texto,answers:[],
+      date:new Date(id).toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'})});
+    localStorage.setItem('avrs4_e',JSON.stringify(arr));
+    if(window.parent&&window.parent!==window&&typeof window.parent.avrsRecarregarDiario==='function')window.parent.avrsRecarregarDiario();
+  }catch(e){console.error('[Tempo] diário principal:',e);}
+}
+
+var CAMPOS=[
+ ['gatilho','Como acontece hoje · o que dispara','A situação que costuma começar tudo.'],
+ ['reacao','Como acontece hoje · o que você faz','A reação herdada, como alguém veria de fora.'],
+ ['resultado','Como acontece hoje · o que costuma acontecer depois',''],
+ ['gargalo','Onde está o gargalo','O ponto em que o caminho sempre desce do mesmo jeito.'],
+ ['escolha','Como pode ser · o ponto de escolha','O lugar, entre o gatilho e a resposta, onde hoje não há escolha e passa a haver uma.'],
+ ['nova','Como pode ser · a resposta nova',''],
+ ['situacao','Comportamento-alvo · Quando…','A situação que dispara, numa frase.'],
+ ['reacao_alvo','Comportamento-alvo · eu…','A reação que você quer mudar, observável: “eu levanto a voz”, não “eu sou explosivo”.'],
+ ['op_conta','Oportunidade válida · conta quando…','Toda vez que o padrão poderia aparecer, tenha aparecido ou não.'],
+ ['op_naoconta','Oportunidade válida · não conta quando…',''],
+ ['c1','Critério 1 · Perceber','Que sinal mostra que você percebeu a reação antes de responder?'],
+ ['c2','Critério 2 · Considerar outra leitura','Que outra leitura da situação você considerou?'],
+ ['c3','Critério 3 · Responder de outro jeito','Como é a resposta pertinente, sem a reação herdada?'],
+ ['alt','Resposta alternativa','O que você vai marcar como “fiz a resposta nova” no dia a dia.']
+];
+
+function render(){
+  var m=document.getElementById('main'),c=ciclo(),chip=document.getElementById('chipModo');
+  chip.textContent=c?(c.modo==='rigoroso'?'REGISTRO RIGOROSO':'MODO LIVRE · TESTE'):'EM TESTE';
+  chip.className='chip'+(c&&c.modo==='rigoroso'?' rig':'');
+  if(!c){m.innerHTML=telaModo();ligarModo();return;}
+  var pe=c.eventos.length?c.eventos[c.eventos.length-1]:null;
+  if(!pe||pe.estado!=='sim'){m.innerHTML=telaPrimeiroEvento(c,pe);ligarPE();return;}
+  var dv=defVigente(c);
+  if(dv&&dv.travada_em&&!window._editando){m.innerHTML=telaTravada(c,dv);ligarTravada();return;}
+  m.innerHTML=telaMapa(c,dv);ligarMapa();
+}
+
+/* ---------- escolha do modo ---------- */
+var _modo=null;
+function telaModo(){
+  return '<div class="card"><h2>Como você quer usar o Tempo?</h2><p class="sub">Você escolhe no começo de cada ciclo. O registro deste teste é seu e não entra na pesquisa.</p>'
+  +'<button class="opt" data-m="livre"><div><b>Modo livre</b><span>Para o dia a dia. Os resultados aparecem marcados como teste, e a definição pode ganhar versão nova quando você quiser.</span></div></button>'
+  +'<button class="opt" data-m="rigoroso"><div><b>Registro rigoroso</b><span>Estudo de caso de uma pessoa só. Duas semanas de linha de base sem praticar, definição travada antes de começar, S fixado antes e resultados escondidos até o fim do ciclo. Vale como indício para você, não como comprovação geral.</span></div></button>'
+  +'<button class="btn pri" id="btModo" disabled>Começar o ciclo</button></div>';
+}
+function ligarModo(){
+  document.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){_modo=b.dataset.m;
+    document.querySelectorAll('.opt').forEach(function(x){x.classList.toggle('sel',x===b);});document.getElementById('btModo').disabled=false;};});
+  document.getElementById('btModo').onclick=function(){if(!_modo)return;
+    D.ciclos.push({id:agora(),modo:_modo,inicio:agora(),eventos:[],definicoes:[]});gravar();render();};
+}
+
+/* ---------- Primeiro Evento (histórico só por acréscimo) ---------- */
+var _pe=null;
+function telaPrimeiroEvento(c,pe){
+  var aviso=pe&&pe.estado==='nao'?'<div class="note">Em '+dataBR(pe.registrado_em)+' você registrou que ainda não reconhecia um padrão. Isso é um dado, não uma falha, e continua guardado.</div>':'';
+  return '<div class="card"><h2>Primeiro Evento</h2><p class="sub">Existe alguma forma de reagir que se repete na sua vida e que você gostaria de mudar?</p>'+aviso
+  +'<div class="seg" role="group" aria-label="Você reconhece um padrão?"><button data-v="sim">Sim, reconheço</button><button data-v="nao">Ainda não</button></div>'
+  +'<div id="peSim" class="hide"><label for="pePadrao">O padrão, nas suas palavras</label><textarea id="pePadrao"></textarea>'
+  +'<label for="peData">Quando você percebeu isso</label><input type="date" id="peData" value="'+hojeISO()+'" max="'+hojeISO()+'"><div class="hint">Pode ser aproximada. A data do registro é guardada à parte.</div></div>'
+  +'<div class="row" style="margin-top:14px"><button class="btn pri" id="btPE" disabled>Registrar</button></div><div class="ok" id="okPE"></div></div>';
+}
+function ligarPE(){
+  document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){_pe=b.dataset.v;
+    document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('sel',x===b);});
+    document.getElementById('peSim').classList.toggle('hide',_pe!=='sim');document.getElementById('btPE').disabled=false;};});
+  document.getElementById('btPE').onclick=function(){
+    var c=ciclo(),ev={evento_id:agora(),estado:_pe,registrado_em:agora()};
+    if(_pe==='sim'){var t=document.getElementById('pePadrao').value.trim(),dt=document.getElementById('peData').value;
+      if(!t){document.getElementById('okPE').textContent='Escreva o padrão com as suas palavras.';return;}
+      ev.comportamento_alvo_nomeado=t;ev.data_efetiva_reconhecimento=dt||hojeISO();ev.origem=(dt&&dt<hojeISO())?'retrospectivo':'no momento';
+      paraDiario('Tempo · Primeiro Evento','O padrão que eu quero mudar: “'+t+'”');}
+    c.eventos.push(ev);gravar();_pe=null;render();
+  };
+}
+
+/* ---------- Mapa (os três desenhos + a definição) ---------- */
+function telaMapa(c,dv){
+  var pe=c.eventos[c.eventos.length-1],base=(window._editando&&dv)?dv.campos:(c.rascunho||{});
+  var h='<div class="note"><b>Seu padrão:</b> “'+esc(pe.comportamento_alvo_nomeado)+'”</div>';
+  if(window._editando)h+='<div class="note">'+(c.modo==='rigoroso'?'Mudança depois da trava é um <b>desvio</b>: fica registrada com o motivo, e a versão anterior continua guardada.':'Você está criando uma <b>nova versão</b> da definição. A anterior continua guardada.')+'</div>';
+  h+='<div class="card"><h2>O mapa do seu processo</h2><p class="sub">Primeiro como é, depois onde trava, depois como pode ser. Por fim, a definição que o Registro vai usar.</p>';
+  CAMPOS.forEach(function(f){h+='<label for="f_'+f[0]+'">'+esc(f[1])+'</label><textarea id="f_'+f[0]+'">'+esc(base[f[0]]||'')+'</textarea>'+(f[2]?'<div class="hint">'+esc(f[2])+'</div>':'');});
+  if(window._editando)h+='<label for="f_motivo">Motivo da '+(c.modo==='rigoroso'?'mudança (desvio)':'nova versão')+'</label><textarea id="f_motivo"></textarea>';
+  h+='<div class="row" style="margin-top:16px"><button class="btn" id="btRasc">Salvar rascunho</button><button class="btn pri" id="btTravar">Conferir e travar</button>'
+   +(window._editando?'<button class="btn" id="btCancel">Cancelar</button>':'')+'</div><div id="conf"></div><div class="ok" id="okMapa"></div></div>';
+  return h;
+}
+function lerCampos(){var o={};CAMPOS.forEach(function(f){o[f[0]]=document.getElementById('f_'+f[0]).value.trim();});return o;}
+function ligarMapa(){
+  var c=ciclo();
+  document.getElementById('btRasc').onclick=function(){if(window._editando)return;c.rascunho=lerCampos();gravar();document.getElementById('okMapa').textContent='Rascunho salvo.';};
+  if(document.getElementById('btCancel'))document.getElementById('btCancel').onclick=function(){window._editando=false;render();};
+  document.getElementById('btTravar').onclick=function(){
+    var o=lerCampos(),falta=CAMPOS.filter(function(f){return ['resultado','op_naoconta'].indexOf(f[0])<0&&!o[f[0]];});
+    var mot=window._editando?document.getElementById('f_motivo').value.trim():'';
+    var h='<div class="card" style="margin:14px 0 0"><b>Conferência antes de travar</b><ol class="ck">'
+      +'<li class="'+(falta.length?'no':'')+'">'+(falta.length?'Faltam: '+falta.map(function(f){return f[1];}).join('; '):'Campos obrigatórios preenchidos')+'</li>'
+      +'<li>A frase descreve um comportamento, não um traço seu</li><li>Dá para dizer se aconteceu ou não numa situação</li>'
+      +'<li>Os três critérios não se repetem entre si</li>'+(c.modo==='rigoroso'?'<li>Depois de travar, só mudança como desvio, com motivo</li>':'')
+      +(window._editando&&!mot?'<li class="no">Escreva o motivo</li>':'')+'</ol>'
+      +'<button class="btn pri" id="btOk"'+(falta.length||(window._editando&&!mot)?' disabled':'')+'>Confirmo e travo</button></div>';
+    document.getElementById('conf').innerHTML=h;
+    var ok=document.getElementById('btOk');if(ok)ok.onclick=function(){
+      var ant=defVigente(c),v={versao_id:agora(),registro_id:'def-'+c.id,corrige_id:ant&&window._editando?ant.versao_id:null,
+        campos:o,travada_em:agora(),tipo:ant&&window._editando?(c.modo==='rigoroso'?'desvio':'nova_versao'):'original',motivo:mot||null};
+      c.definicoes.push(v);delete c.rascunho;window._editando=false;gravar();
+      paraDiario('Tempo · comportamento-alvo '+(v.tipo==='original'?'definido':(v.tipo==='desvio'?'mudado (desvio)':'em nova versão')),'Quando '+o.situacao+', eu '+o.reacao_alvo+'.');
+      render();};
+  };
+}
+
+/* ---------- definição travada ---------- */
+function telaTravada(c,dv){
+  var o=dv.campos,h='<div class="card read"><div class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Travada em '+dataBR(dv.travada_em)+' · versão '+c.definicoes.length+'</div>'
+   +'<h2 style="margin-top:8px">Quando '+esc(o.situacao)+', eu '+esc(o.reacao_alvo)+'.</h2>';
+  CAMPOS.forEach(function(f){if(o[f[0]])h+='<div class="k">'+esc(f[1])+'</div><p>'+esc(o[f[0]])+'</p>';});
+  if(dv.motivo)h+='<div class="k">Motivo desta versão</div><p>'+esc(dv.motivo)+'</p>';
+  h+='<div class="row" style="margin-top:12px"><button class="btn" id="btNova">'+(c.modo==='rigoroso'?'Registrar desvio':'Criar nova versão')+'</button></div></div>'
+   +'<div class="note">Próximo incremento: a aba <b>Registro</b>, onde cada situação vivida é anotada contra esta definição.</div>';
+  if(c.definicoes.length>1)h+='<div class="note">Versões anteriores guardadas: '+(c.definicoes.length-1)+'. Nada foi apagado.</div>';
+  return h;
+}
+function ligarTravada(){document.getElementById('btNova').onclick=function(){window._editando=true;render();};}
+
+ler();render();
+window._avrsTempoOnReady=function(){ler();render();};
+</script>
+</body>
+</html>
